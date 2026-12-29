@@ -24,6 +24,6 @@ npm run preview  # เปิดดูตัว Production (http://localhost:4173
 
 ## วิธีเปิดออนไลน์ให้คนทั่วไปใช้งานฟรี 100%
 โฟลเดอร์ `dist/` เป็น Static Web App ล้วน ไม่ต้องใช้เซิร์ฟเวอร์หรือฐานข้อมูล สามารถนำไปโฮสต์ฟรีได้ทันทีผ่าน:
-1. **Cloudflare Pages (ฟรี ไม่จำกัด Bandwidth):** อัปโหลดโฟลเดอร์ `dist/` ใน Cloudflare Dashboard หรือรัน `npx wrangler pages deploy dist --project-name kor-wor-yotha-3d`
+1. **Cloudflare Pages (ฟรี ไม่จำกัด Bandwidth):** อัปโหลดโฟลเดอร์ `dist/` ใน Cloudflare Dashboard หรือรัน `npx wrangler pages deploy dist --project-name civil-3d-lab`
 2. **Netlify Drop (ลากวางออนไลน์ใน 10 วินาที):** ลากโฟลเดอร์ `dist/` ไปวางที่ https://app.netlify.com/drop
 3. **GitHub Pages / Vercel:** เชื่อม Repository แล้วตั้ง Build Command เป็น `npm run build` และ Output Directory เป็น `dist`
