@@ -1,0 +1,11 @@
+{
+  "name": "kor-wor-yotha-book",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "คู่มือภาพประกอบเตรียมสอบใบ กว. ภาคีวิศวกรโยธา (Modular HTML/SVG to High-Res PDF Book)",
+  "scripts": {
+    "build": "node build.mjs",
+    "pdf": "node export-pdf.mjs",
+    "all": "node build.mjs && node export-pdf.mjs"
+  }
+}

@@ -1,0 +1,984 @@
+/* ============================================================
+   Civil Engineer License Illustrated Guidebook — Print & Screen CSS
+   A4 Portrait (210mm x 297mm) | High-Res Print Ready
+   ============================================================ */
+
+:root {
+  --navy: #0e2240;
+  --navy-deep: #091830;
+  --navy-soft: #1e3a5f;
+  --slate-900: #1e293b;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+
+  --ice-bg: #eef5fc;
+  --ice-border: #bfdbfe;
+  --blue-accent: #2563eb;
+  --blue-soft: #dbeafe;
+
+  --peach-bg: #fff3e6;
+  --peach-border: #fed7aa;
+  --orange-accent: #ea580c;
+
+  --purple-bg: #f3e8ff;
+  --purple-border: #d8b4fe;
+  --purple-text: #581c87;
+
+  --mint-bg: #ecfdf5;
+  --mint-border: #a7f3d0;
+  --mint-text: #065f46;
+
+  --yellow-bg: #fefce8;
+  --yellow-border: #fde047;
+  --yellow-circle: #facc15;
+  --yellow-title: #854d0e;
+
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+
+  --font-display: 'Kanit', 'IBM Plex Sans Thai', sans-serif;
+  --font-body: 'IBM Plex Sans Thai', 'Noto Sans Thai', sans-serif;
+  --font-math: 'IBM Plex Sans Thai', 'Cambria Math', sans-serif;
+
+  --page-w: 210mm;
+  --page-h: 297mm;
+}
+
+.book-page, .book-page * { box-sizing: border-box; }
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+
+
+/* ---------- Screen Preview Toolbar (hidden on print) ---------- */
+.preview-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--navy-deep);
+  color: #fff;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.preview-toolbar .brand {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.preview-toolbar .badge-proto {
+  background: #facc15;
+  color: var(--navy-deep);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.preview-toolbar .btn-print {
+  background: #f05a1a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.preview-toolbar .btn-print:hover {
+  background: #d94a0f;
+}
+
+.book-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 16px 60px;
+}
+
+/* ---------- A4 Page Sheet ---------- */
+.book-page {
+  width: var(--page-w);
+  height: var(--page-h);
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(15, 33, 64, 0.18);
+  display: flex;
+  flex-direction: column;
+  page-break-after: always;
+  break-after: page;
+}
+
+.book-page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+@media print {
+  html, body {
+    background: #ffffff;
+  }
+  .preview-toolbar {
+    display: none !important;
+  }
+  .book-container {
+    padding: 0;
+    gap: 0;
+    display: block;
+  }
+  .book-page {
+    box-shadow: none;
+    margin: 0;
+    width: 210mm;
+    height: 297mm;
+  }
+}
+
+/* ---------- Side Margin Doodles ---------- */
+.margin-doodles {
+  position: absolute;
+  top: 30mm;
+  bottom: 18mm;
+  width: 21mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.34;
+}
+
+.margin-doodles.left {
+  left: 3.5mm;
+}
+
+.margin-doodles.right {
+  right: 3.5mm;
+}
+
+.margin-doodles svg {
+  width: 17.5mm;
+  height: 17.5mm;
+  display: block;
+}
+
+/* ---------- Interior Page Frame ---------- */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9mm 14mm 0 14mm;
+  position: relative;
+  z-index: 2;
+}
+
+.page-section-label {
+  font-family: var(--font-body);
+  font-size: 11.5pt;
+  font-weight: 500;
+  color: var(--slate-500);
+  letter-spacing: 0.01em;
+}
+
+.page-section-pill {
+  background: var(--navy);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 11pt;
+  font-weight: 600;
+  padding: 4px 20px 5px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  min-width: 96px;
+  text-align: center;
+}
+
+.page-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 4mm 25mm 0 25mm;
+  position: relative;
+  z-index: 2;
+}
+
+.page-title-block {
+  text-align: center;
+  margin-bottom: 4.5mm;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 27pt;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+.page-subtitle {
+  font-family: var(--font-body);
+  font-size: 12pt;
+  font-weight: 500;
+  color: var(--slate-500);
+  margin-top: 1.8mm;
+}
+
+.page-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 3.5mm;
+}
+
+/* ---------- Footer & Page Number ---------- */
+.page-footer {
+  padding: 2.5mm 25mm 7mm 25mm;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5mm;
+  position: relative;
+  z-index: 2;
+}
+
+.page-number {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* ---------- Diagram Container ---------- */
+.diagram-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.diagram-box svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------- Book Standard Data Table ---------- */
+.guide-table-wrap {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #d7e3f1;
+  background: #ffffff;
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.2pt;
+  line-height: 1.4;
+}
+
+.guide-table thead tr {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.guide-table th {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 10.8pt;
+  padding: 7.5px 10px;
+  text-align: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.guide-table th:last-child {
+  border-right: none;
+}
+
+.guide-table td {
+  padding: 7.5px 10px;
+  border-top: 1px solid #dbe7f4;
+  border-right: 1px solid #dbe7f4;
+  vertical-align: middle;
+  color: var(--slate-900);
+}
+
+.guide-table td:last-child {
+  border-right: none;
+}
+
+.guide-table tbody tr:nth-child(odd) {
+  background: #ffffff;
+}
+
+.guide-table tbody tr:nth-child(even) {
+  background: var(--ice-bg);
+}
+
+.guide-table td.col-key {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.guide-table td.col-formula {
+  font-family: var(--font-math);
+  font-weight: 600;
+  text-align: center;
+  color: var(--navy-deep);
+  font-size: 10.6pt;
+}
+
+.guide-table td.col-center {
+  text-align: center;
+}
+
+/* ---------- Horizontal Step Flow ---------- */
+.step-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: stretch;
+  gap: 2mm;
+}
+
+.step-card {
+  border-radius: 10px;
+  padding: 8px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  border: 1.2px solid transparent;
+}
+
+.step-card.blue {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+.step-card.orange {
+  background: #fff7ed;
+  border-color: #fed7aa;
+}
+.step-card.green {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 11pt;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-card.blue .step-num { background: #2563eb; }
+.step-card.orange .step-num { background: #ea580c; }
+.step-card.green .step-num { background: #16a34a; }
+
+.step-text {
+  font-size: 9.6pt;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.32;
+}
+
+.step-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--slate-500);
+  font-size: 15pt;
+  font-weight: 700;
+}
+
+/* ---------- Highlight Banner ---------- */
+.highlight-banner {
+  background: var(--purple-bg);
+  border: 1.2px solid var(--purple-border);
+  color: var(--purple-text);
+  border-radius: 10px;
+  padding: 7.5px 14px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 11.2pt;
+  font-weight: 600;
+}
+
+/* ---------- 2-Column Info Cards ---------- */
+.two-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5mm;
+}
+
+.info-card {
+  border-radius: 10px;
+  padding: 9px 12px;
+  border: 1.2px solid transparent;
+}
+
+.info-card.blue {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.info-card.peach {
+  background: #fff7ed;
+  border-color: #fed7aa;
+}
+
+.info-card.mint {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.info-card-title {
+  font-family: var(--font-display);
+  font-size: 11pt;
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.info-card.blue .info-card-title { color: #1e40af; }
+.info-card.peach .info-card-title { color: #c2410c; }
+.info-card.mint .info-card-title { color: #065f46; }
+
+.info-card p, .info-card li {
+  font-size: 9.5pt;
+  line-height: 1.45;
+  color: var(--slate-700);
+}
+
+.info-card ul {
+  padding-left: 16px;
+  margin-top: 2px;
+}
+
+/* ---------- Bottom Yellow Callout Box ---------- */
+.callout-box {
+  background: var(--yellow-bg);
+  border: 1.5px solid var(--yellow-border);
+  border-radius: 12px;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.callout-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--yellow-circle);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 -2px 0 rgba(161, 98, 7, 0.16);
+}
+
+.callout-body {
+  flex: 1;
+}
+
+.callout-title {
+  font-family: var(--font-display);
+  font-size: 12.5pt;
+  font-weight: 700;
+  color: var(--yellow-title);
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.callout-text {
+  font-size: 9.8pt;
+  line-height: 1.45;
+  color: var(--slate-900);
+}
+
+.callout-text strong {
+  color: var(--navy-deep);
+}
+
+/* ---------- Formula Typography Helpers ---------- */
+.math {
+  font-family: var(--font-math);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sub {
+  font-size: 0.72em;
+  vertical-align: sub;
+  line-height: 0;
+}
+
+.sup {
+  font-size: 0.72em;
+  vertical-align: super;
+  line-height: 0;
+}
+
+/* ============================================================
+   COVER PAGE STYLES
+   ============================================================ */
+.cover-page {
+  background: #fcfaf5;
+  padding: 10mm;
+}
+
+.cover-frame {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border: 3.5px solid var(--navy);
+  border-radius: 18px;
+  padding: 12mm 14mm 10mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-corner-dots {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  opacity: 0.35;
+}
+
+.cover-series {
+  font-family: var(--font-display);
+  font-size: 13pt;
+  font-weight: 600;
+  color: #2563eb;
+  letter-spacing: 0.04em;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 4px 18px;
+  border-radius: 999px;
+}
+
+.cover-titles {
+  text-align: center;
+  margin-top: 2mm;
+}
+
+.cover-title-main {
+  font-family: var(--font-display);
+  font-size: 40pt;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.cover-title-sub {
+  font-family: var(--font-display);
+  font-size: 31pt;
+  font-weight: 700;
+  color: #1e40af;
+  line-height: 1.15;
+  margin-top: 1mm;
+}
+
+.cover-tagline {
+  font-size: 11.8pt;
+  font-weight: 500;
+  color: var(--slate-600);
+  max-width: 145mm;
+  margin: 3.5mm auto 0;
+  line-height: 1.45;
+}
+
+.cover-hero-stage {
+  position: relative;
+  width: 158mm;
+  height: 126mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1mm 0;
+}
+
+.cover-hero-img {
+  width: 120mm;
+  height: 120mm;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  border-radius: 16px;
+}
+
+.cover-orbit-badge {
+  position: absolute;
+  width: 22mm;
+  height: 22mm;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.8px solid var(--navy);
+  box-shadow: 0 4px 12px rgba(14, 34, 64, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.cover-orbit-badge svg {
+  width: 13mm;
+  height: 13mm;
+}
+
+.cover-bottom-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4.5mm;
+}
+
+.cover-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cover-pill {
+  font-family: var(--font-display);
+  font-size: 11.5pt;
+  font-weight: 600;
+  padding: 5px 18px;
+  border-radius: 999px;
+}
+
+.cover-meta-strip {
+  width: 100%;
+  border-top: 1px dashed var(--slate-300);
+  padding-top: 3.5mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9.2pt;
+  color: var(--slate-500);
+}
+
+/* ============================================================
+   TABLE OF CONTENTS PAGE STYLES
+   ============================================================ */
+.toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.2mm 3.5mm;
+}
+
+.toc-part-card {
+  border: 1px solid #d8e3f0;
+  border-radius: 8px;
+  padding: 4.5px 8px;
+  background: #fafcff;
+}
+
+.toc-part-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding-bottom: 2.5px;
+  margin-bottom: 2.5px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.toc-part-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.toc-roman {
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 8.2pt;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toc-part-title {
+  font-family: var(--font-display);
+  font-size: 9.2pt;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.toc-part-pages {
+  font-size: 7.8pt;
+  font-weight: 600;
+  color: var(--slate-500);
+  white-space: nowrap;
+}
+
+.toc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.toc-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 7.9pt;
+  line-height: 1.28;
+  color: var(--slate-700);
+  gap: 5px;
+}
+
+.toc-list li.is-proto {
+  color: var(--navy-deep);
+  font-weight: 600;
+}
+
+.proto-dot {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 6.6pt;
+  font-weight: 700;
+  padding: 0 4.5px;
+  border-radius: 999px;
+  margin-left: 4px;
+}
+
+.toc-deep-box {
+  grid-column: 1 / -1;
+  background: #f8fafc;
+  border: 1.2px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 5.5px 9px;
+}
+
+.toc-deep-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 10px;
+  margin-top: 3px;
+}
+
+.toc-deep-item {
+  font-size: 7.4pt;
+  line-height: 1.28;
+  color: var(--slate-700);
+}
+
+.toc-deep-item strong {
+  color: var(--navy);
+}
+
+/* ============================================================
+   ADDITIONAL CONTENT UTILITIES (3-Col Cards, Quizzes, Glossary)
+   ============================================================ */
+.three-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3mm;
+}
+
+.mini-card {
+  border-radius: 10px;
+  padding: 8px 10px;
+  border: 1.2px solid #cbd5e1;
+  background: #f8fafc;
+}
+
+.mini-card.blue { background: #eff6ff; border-color: #bfdbfe; }
+.mini-card.peach { background: #fff7ed; border-color: #fed7aa; }
+.mini-card.mint { background: #ecfdf5; border-color: #a7f3d0; }
+.mini-card.purple { background: #faf5ff; border-color: #e9d5ff; }
+
+.mini-card-title {
+  font-family: var(--font-display);
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+
+.mini-card p, .mini-card li {
+  font-size: 8.8pt;
+  line-height: 1.4;
+  color: var(--slate-700);
+}
+
+.mini-card ul {
+  padding-left: 14px;
+}
+
+/* Compact Table Variant for dense pages */
+.guide-table.compact {
+  font-size: 9pt;
+  line-height: 1.32;
+}
+.guide-table.compact th {
+  font-size: 9.5pt;
+  padding: 5.5px 8px;
+}
+.guide-table.compact td {
+  padding: 5px 8px;
+}
+
+/* Step Stack (Vertical numbered cards) */
+.step-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5mm;
+}
+.step-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  border: 1.2px solid #dbeafe;
+  background: #f8fbff;
+}
+.step-row-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 10pt;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.step-row-body {
+  font-size: 9.4pt;
+  line-height: 1.38;
+  color: var(--slate-700);
+}
+.step-row-body strong {
+  color: var(--navy);
+}
+
+/* Quiz Question Block (pp. 46-48) */
+.quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.6mm;
+}
+.quiz-item {
+  border: 1.2px solid #d7e3f1;
+  border-radius: 9px;
+  padding: 7px 10px;
+  background: #ffffff;
+}
+.quiz-q {
+  font-size: 9.3pt;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 3px;
+  line-height: 1.35;
+}
+.quiz-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5px 10px;
+  font-size: 8.6pt;
+  color: var(--slate-700);
+  margin-bottom: 4px;
+}
+.quiz-ans {
+  font-size: 8.4pt;
+  background: #ecfdf5;
+  border-left: 3px solid #10b981;
+  padding: 3.5px 7px;
+  border-radius: 0 5px 5px 0;
+  color: #065f46;
+  line-height: 1.35;
+}
+
+/* Glossary 2-Column Grid (p. 50) */
+.glossary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2mm 3.5mm;
+}
+.glossary-item {
+  border-bottom: 1px dashed #cbd5e1;
+  padding: 3px 2px;
+  font-size: 8.3pt;
+  line-height: 1.32;
+}
+.glossary-term {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--navy);
+}
+.glossary-def {
+  color: var(--slate-700);
+}
+
+/* Formula Pill Strip */
+.formula-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.formula-chip {
+  background: #eff6ff;
+  border: 1.2px solid #93c5fd;
+  color: var(--navy-deep);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-family: var(--font-math);
+  font-size: 9.8pt;
+  font-weight: 600;
+}
+

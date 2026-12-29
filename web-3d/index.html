@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>กว. โยธา 3D Lab · เรียนรู้วิศวกรรมโยธา 3 มิติ + คู่มือ 106 หน้าฟรี</title>
+  <meta name="description" content="เว็บแอปเรียนรู้วิศวกรรมโยธา 3D Interactive ฟรี พร้อมห้องทดลองโครงสร้าง ปฐพี คสล. เสา ฐานราก โครงอาคาร คู่มือภาพประกอบ 106 หน้า และระบบจำลองสอบ กว. CBT" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Kanit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Global Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="brand-btn" id="btn-home" aria-label="กลับหน้าหลัก 3D Lab">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
+              <rect x="2" y="2" width="32" height="32" rx="9" fill="#0ea5e9"/>
+              <path d="M9 24 L18 10 L27 24 Z" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>
+              <line x1="13" y1="19" x2="23" y2="19" stroke="#fde047" stroke-width="2.2"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>กว. โยธา 3D Lab</strong>
+            <small>เรียนรู้ฟรี · 3D Interactive + 106 หน้า</small>
+          </span>
+        </button>
+      </div>
+
+      <nav class="mode-tabs" aria-label="โหมดการเรียนรู้">
+        <button type="button" class="mode-tab active" data-mode="lab">
+          <span class="tab-icon" aria-hidden="true">🧊</span>
+          <span>ห้องทดลอง 3D</span>
+          <span class="tab-pill">6 โมเดล</span>
+        </button>
+        <button type="button" class="mode-tab" data-mode="book">
+          <span class="tab-icon" aria-hidden="true">📖</span>
+          <span>หนังสือ 106 หน้า</span>
+          <span class="tab-pill" id="read-progress-pill">0%</span>
+        </button>
+        <button type="button" class="mode-tab" data-mode="exam">
+          <span class="tab-icon" aria-hidden="true">📝</span>
+          <span>จำลองสอบ CBT</span>
+          <span class="tab-pill">24 ข้อ</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <button type="button" class="tool-btn" id="btn-open-converter" aria-label="เปิดเครื่องแปลงหน่วยวิศวกรรม">
+          <span>🧮</span>
+          <span class="hide-sm">แปลงหน่วย</span>
+        </button>
+        <a class="pdf-btn" href="./kor-wor-yotha-complete-106p.pdf" download="ภาคีวิศวกรโยธา-ฉบับภาพประกอบ-106หน้า.pdf">
+          <span>⬇</span>
+          <span class="hide-sm">ดาวน์โหลด PDF ฟรี</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Workspace Area -->
+    <main class="workspace">
+      <!-- MODE 1: 3D INTERACTIVE ENGINEERING LAB -->
+      <section id="view-lab" class="view-panel active" aria-label="ห้องทดลองวิศวกรรมโยธา 3 มิติ">
+        <aside class="lab-sidebar">
+          <div class="sidebar-head">
+            <h2>เลือกโมเดล 3D</h2>
+            <p>หมุน 360° ซูม และปรับตัวแปรเพื่อดูพฤติกรรมโครงสร้างจริง</p>
+          </div>
+          <div id="lab-list" class="lab-list"></div>
+
+          <div class="sidebar-tip">
+            <strong>การควบคุมมุมกล้อง 3D</strong>
+            <ul>
+              <li>ลากซ้าย: หมุนโมเดล 360°</li>
+              <li>ลูกกลิ้งเมาส์ / 2 นิ้ว: ซูมเข้า–ออก</li>
+              <li>ลากขวา: เลื่อนตำแหน่งกล้อง</li>
+            </ul>
+          </div>
+        </aside>
+
+        <div class="lab-stage-wrap">
+          <div class="stage-toolbar">
+            <div class="stage-title-group">
+              <span id="lab-badge" class="stage-badge">กำลังวัสดุ</span>
+              <h1 id="lab-title">คานรับแรงดัด & การแอ่นตัว 3D</h1>
+            </div>
+            <div class="stage-actions">
+              <button type="button" class="cam-btn" data-cam="iso">มุม 3D</button>
+              <button type="button" class="cam-btn" data-cam="front">ด้านหน้า</button>
+              <button type="button" class="cam-btn" data-cam="side">ด้านข้าง</button>
+              <button type="button" class="cam-btn" data-cam="top">ด้านบน</button>
+              <button type="button" class="jump-book-btn" id="btn-lab-to-book">📖 เปิดบทในหนังสือ</button>
+            </div>
+          </div>
+
+          <div class="canvas-container" id="three-container">
+            <canvas id="three-canvas"></canvas>
+            <div id="three-labels" class="three-labels" aria-hidden="true"></div>
+            <div id="three-legend" class="three-legend"></div>
+          </div>
+        </div>
+
+        <aside class="lab-inspector">
+          <div class="inspector-section">
+            <h3>ปรับพารามิเตอร์ (Real-Time)</h3>
+            <div id="lab-controls" class="controls-stack"></div>
+          </div>
+
+          <div class="inspector-section">
+            <h3>ผลคำนวณวิศวกรรมสด</h3>
+            <div id="lab-readouts" class="readouts-grid"></div>
+          </div>
+
+          <div class="inspector-section" id="lab-extra-section">
+            <h3 id="lab-extra-title">กราฟวิเคราะห์ & สูตรที่ใช้</h3>
+            <div id="lab-extra-content"></div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- MODE 2: 106-PAGE DIGITAL BOOK READER -->
+      <section id="view-book" class="view-panel" aria-label="อ่านหนังสือภาพประกอบ 106 หน้า">
+        <aside class="book-sidebar">
+          <div class="book-search-box">
+            <input type="search" id="book-search" placeholder="ค้นหา 105 เรื่อง (เช่น คาน, SPT, พ.ร.บ., CPM)..." aria-label="ค้นหาหัวข้อในหนังสือ" />
+            <div class="book-progress-bar">
+              <div class="book-progress-fill" id="book-progress-fill" style="width:0%"></div>
+            </div>
+            <div class="book-progress-meta">
+              <span id="book-progress-text">อ่านแล้ว 0 / 106 หน้า</span>
+              <button type="button" class="text-link-btn" id="btn-reset-progress">รีเซ็ต</button>
+            </div>
+          </div>
+          <div id="book-toc-list" class="book-toc-list"></div>
+        </aside>
+
+        <div class="book-stage-wrap">
+          <div class="book-toolbar">
+            <div class="book-nav-controls">
+              <button type="button" class="cam-btn" id="btn-prev-page" aria-label="หน้าก่อนหน้า">&larr; ก่อนหน้า</button>
+              <span class="page-indicator">หน้า <strong id="current-page-num">0</strong> / 106</span>
+              <button type="button" class="cam-btn" id="btn-next-page" aria-label="หน้าถัดไป">ถัดไป &rarr;</button>
+            </div>
+
+            <div class="book-right-controls">
+              <button type="button" class="cam-btn" id="btn-mark-read">✓ ติ๊กว่าอ่านแล้ว</button>
+              <button type="button" class="jump-3d-btn" id="btn-book-to-lab" hidden>🧊 ทดลองโมเดล 3D บทนี้</button>
+              <div class="zoom-group">
+                <button type="button" class="cam-btn" id="btn-zoom-out" aria-label="ย่อหน้ากระดาษ">−</button>
+                <span id="zoom-label">85%</span>
+                <button type="button" class="cam-btn" id="btn-zoom-in" aria-label="ขยายหน้ากระดาษ">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="book-viewport" id="book-viewport">
+            <div class="book-sheet-scaler" id="book-sheet-scaler">
+              <div id="book-page-host"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE 3: CBT PRACTICE EXAM SIMULATOR -->
+      <section id="view-exam" class="view-panel" aria-label="จำลองสอบคอมพิวเตอร์ CBT สภาวิศวกร">
+        <div id="exam-root" class="exam-root"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Native Accessible Modal Dialog: Engineering Unit Converter (Modern Web Guidance) -->
+  <dialog id="converter-dialog" class="modal-dialog" closedby="any" aria-labelledby="converter-title">
+    <div class="dialog-header">
+      <h1 id="converter-title">🧮 เครื่องแปลงหน่วยวิศวกรรมโยธาด่วน</h1>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn" aria-label="ปิดหน้าต่าง">✕</button>
+      </form>
+    </div>
+    <div id="converter-body" class="dialog-body"></div>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
